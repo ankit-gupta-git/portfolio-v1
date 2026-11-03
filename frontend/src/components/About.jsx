@@ -200,7 +200,7 @@ const About = () => {
               isDark ? "text-gray-300" : "text-gray-700"
             }`}
           >
-            I love exploring diverse tech stacks — be it crafting web apps with the MERN stack, solving algorithmic challenges with Java (DSA), or building robust backend systems using MySQL and MongoDB. My hands-on experience with Git, Firebase, and REST APIs keeps me grounded in real-world development.
+            I love exploring diverse tech stacks: building web apps with the MERN stack, solving DSA problems in Java, and designing backend systems with MySQL and MongoDB.
           </p>
 
           <p
@@ -208,7 +208,7 @@ const About = () => {
               isDark ? "text-gray-300" : "text-gray-700"
             }`}
           >
-            Currently, I'm exploring Generative AI as a beginner, discovering ways to integrate it into systems and unlock new possibilities. To me, every project is an opportunity to learn, innovate, and make ideas happen.
+            Currently exploring Generative AI and how to integrate it into real systems. To me, every project is a chance to learn, innovate and make ideas happen.
           </p>
         </div>
 

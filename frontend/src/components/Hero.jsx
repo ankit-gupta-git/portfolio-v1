@@ -181,7 +181,7 @@ const Hero = ({ isLoading = false }) => {
                 isDark ? "text-gray-400" : "text-gray-700"
               } text-center md:text-left leading-relaxed`}
             >
-              I build scalable full-stack products — from system design and APIs to responsive, high-performance frontends. With experience shipping production applications, winning hackathons, and solving 500+ DSA problems, I focus on writing code that scales and performs in real-world environments. Currently exploring Generative AI and intelligent agents to build smarter, more efficient systems. Always open to opportunities where I can contribute and create meaningful impact.
+              I build scalable full-stack products, from system design and APIs to fast, responsive frontends, with code that holds up in production. Currently exploring Generative AI and intelligent agents to build smarter systems. Always open to opportunities where I can contribute and create meaningful impact.
             </p>
 
             {/* CTA Buttons - EXACT PREVIOUS GRADIENTS AND HOVER ANIMATIONS */}

@@ -157,6 +157,37 @@ body {
   animation: scrollScan 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
+/* 404 page: sleeping dog breathing with floating z's */
+.dog-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: dog-breathe 3s ease-in-out infinite;
+}
+
+@keyframes dog-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.04); }
+}
+
+.dog-zzz {
+  opacity: 0;
+  animation: dog-zzz 3s ease-in-out infinite;
+}
+
+@keyframes dog-zzz {
+  0% { opacity: 0; transform: translate(0, 6px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dog-breathe,
+  .dog-zzz {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 /* Glow effects for experience cards */
 .experience-card-glow {
   position: relative;

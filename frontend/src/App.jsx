@@ -1,4 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import { ThemeProvider } from "./components/ui/ThemeContext";
 import Loader from "./components/Loader";
@@ -12,6 +13,7 @@ import Skills from "./components/Skills";
 import ProblemSolving from "./components/ProblemSolving";
 import Contact from "./components/Contact";
 import FluidCursor from "./components/FluidCursor";
+import ScrollManager from "./components/ScrollManager";
 import "./App.css";
 
 // Lazy-loaded heavy below-the-fold and widget components for code-splitting
@@ -20,10 +22,13 @@ const AIAssistantWidget = lazy(() => import("./components/ui/AIAssistantWidget")
 const TechStackCarousel = lazy(() => import("./components/ui/TechStackCarousel"));
 const GithubContributions = lazy(() => import("./components/ui/GithubContributions"));
 const Terminal = lazy(() => import("./components/Terminal"));
+const NotFound = lazy(() => import("./components/NotFound"));
 
 const App = () => {
+  const { pathname } = useLocation();
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  // The "hello" intro only plays when a visit starts on the homepage, not on the 404 page
+  const [isLoading, setIsLoading] = useState(() => pathname === "/");
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
@@ -60,22 +65,41 @@ const App = () => {
       {!isLoading && <FluidCursor />}
       {isLoading && <Loader onLoadingComplete={handleLoadingComplete} />}
       <Layout>
-        <Navbar onTerminalClick={() => setIsTerminalOpen(true)} />
-        <Hero isLoading={isLoading} />
-        <About />
-        <Experience />
-        <Skills />
-        <ProblemSolving />
-        <Suspense fallback={null}>
-          <TechStackCarousel />
-        </Suspense>
-        <Projects />
-        <Suspense fallback={null}>
-          <Blog />
-          <GithubContributions />
-        </Suspense>
-        <Contact />
-        <Footer />
+        <ScrollManager />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Navbar onTerminalClick={() => setIsTerminalOpen(true)} />
+                <Hero isLoading={isLoading} />
+                <About />
+                <Experience />
+                <Skills />
+                <ProblemSolving />
+                <Suspense fallback={null}>
+                  <TechStackCarousel />
+                </Suspense>
+                <Projects />
+                <Suspense fallback={null}>
+                  <Blog />
+                  <GithubContributions />
+                </Suspense>
+                <Contact />
+                <Footer />
+              </>
+            }
+          />
+          {/* Any unknown URL gets the bug-hunt 404 page */}
+          <Route
+            path="*"
+            element={
+              <Suspense fallback={null}>
+                <NotFound />
+              </Suspense>
+            }
+          />
+        </Routes>
       </Layout>
       <Suspense fallback={null}>
         {!isLoading && <AIAssistantWidget />}
