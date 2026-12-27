@@ -34,8 +34,7 @@ const profiles = {
   codolio: {
     username: "ankit.codes",
     href: "https://codolio.com/profile/ankit.codes",
-    imgSrc:
-      "https://cdn.brandfetch.io/idq8Sf5YMP/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1749196239423",
+    imgSrc: "/Icons/codolio.png",
     title: "Codolio",
   },
 };

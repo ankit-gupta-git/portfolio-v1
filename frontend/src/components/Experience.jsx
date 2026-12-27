@@ -93,14 +93,14 @@ const Experience = () => {
 
   const experiences = [
     {
-      title: "2026 - Present",
+      title: "2026",
       content: (
         <RoleCard
           icon={Rocket}
           role="Founding Software Engineering Intern"
           company="TheGradleW Technologies"
           type="Founding Team"
-          period="Jul 2026 - Present"
+          period="Jul 2026 - Nov 2026"
           location="Remote"
           summary="Part of the founding engineering team building **AI-driven infrastructure** for network reliability, distributed monitoring and observability."
           points={[
